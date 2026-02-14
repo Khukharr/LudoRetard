@@ -1,0 +1,31 @@
+{
+  "name": "frais_de_retard",
+  "version": "1.0.0",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder",
+    "dist:win32": "electron-builder --win --ia32",
+    "dist:win64": "electron-builder --win --x64"
+  },
+  "keywords": [],
+  "author": "Benoit Verreault <blackknight65@hotmail.com",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "electron": "^40.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "win": {
+      "target": "portable"
+    },
+    "asarUnpack": [
+      "**/node_modules/node-adodb/**"
+    ]
+  },
+  "dependencies": {
+    "node-adodb": "^5.0.3",
+    "sqlite3": "^5.1.7"
+  }
+}

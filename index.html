@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Ludotheque Query</title>
+  <style>
+    :root {
+      --bg: #f7f4ef;
+      --panel: #ffffff;
+      --ink: #2b2a27;
+      --accent: #b35a2e;
+      --accent-2: #f2c49b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Palatino Linotype", "Book Antiqua", Palatino, "Times New Roman", serif;
+      color: var(--ink);
+      background: radial-gradient(circle at 20% 20%, #fffdf7 0%, var(--bg) 45%, #efe7da 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: stretch;
+    }
+
+    .wrap {
+      width: min(980px, 92vw);
+      margin: 48px auto;
+      background: var(--panel);
+      border: 2px solid #e3d8c8;
+      box-shadow: 12px 12px 0 #e8dccb;
+      padding: 32px;
+      display: grid;
+      gap: 20px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 28px;
+      letter-spacing: 0.5px;
+    }
+
+    .hint {
+      margin: 0;
+      color: #5a534c;
+    }
+
+    form {
+      display: grid;
+      gap: 12px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 140px;
+      padding: 14px;
+      border: 2px solid #d7c8b4;
+      font-size: 15px;
+      font-family: "Courier New", Courier, monospace;
+      background: #fffdf9;
+      resize: vertical;
+    }
+
+    button {
+      justify-self: start;
+      padding: 10px 20px;
+      background: var(--accent);
+      color: white;
+      border: none;
+      font-size: 14px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #9a4d26;
+    }
+
+    .output {
+      border-top: 1px solid #e5d9c7;
+      padding-top: 16px;
+    }
+
+    pre {
+      background: #1e1c1a;
+      color: #f8f4ee;
+      padding: 16px;
+      overflow: auto;
+      min-height: 180px;
+      margin: 0;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <div>
+    <h1>Ludotheque Database Console</h1>
+    <p class="hint">Run a read-only query against the local database.</p>
+  </div>
+  <form id="query-form">
+    <textarea id="sql-input" spellcheck="false">SELECT * FROM tblJeux;</textarea>
+    <button type="submit">Run query</button>
+  </form>
+  <section class="output">
+    <h2>Result</h2>
+    <pre id="result">Waiting for a query...</pre>
+  </section>
+</main>
+<script src="renderer.js"></script>
+</body>
+</html>
