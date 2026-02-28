@@ -21,7 +21,7 @@ function resolveAccdbPath() {
 
   const candidates = [];
 
-  candidates.push("C:\\LudoPret\\tables\\DonneesLudo.accdb");
+  candidates.push("C:\\Ludopret\\tables\\DonneesLudo.accdb");
 
   if (process.resourcesPath) {
     candidates.push(path.join(process.resourcesPath, "DonneesLudo.accdb"));
